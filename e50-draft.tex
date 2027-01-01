@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{A computer-assisted positive-entropy certificate for the H\'enon--Heiles return map at energy $1/50$}
+\author{Teerth Sharma\\Independent researcher}
+\date{Author-review draft, 1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted certificate of positive topological entropy for the planar H\'enon--Heiles Hamiltonian at energy $E=1/50$. The certificate uses two long reversible chains of small parallelograms in the section $x=0,\ p_x>0$, strict interval-verified strip coverings, and zero-time reflection splices. A single threshold on the magnitude of the section momentum distinguishes variable-length excursions. Counting these excursions proves a lower bound of $2654/2001327$ nats per first return on a compact invariant subset. The same fixed boxes work for $|E-1/50|\leq 10^{-180}$. We give explicit derivative and energy-perturbation bounds, finite input files, and a reproducible interval verification procedure. A fresh full replay of 4,993 centre enclosures reproduced the original report; a targeted direct-variational cross-check agreed on 648 interval fields. The energy window is local and the result does not identify the smallest chaotic energy.
+\end{abstract}
+\section{Introduction}
+The H\'enon--Heiles Hamiltonian \cite{HH} is a two-degree-of-freedom model with regular and chaotic orbits at different initial conditions. Numerically resolving a very thin chaotic layer does not establish positive topological entropy. Arioli and Zgliczy\'nski proved symbolic dynamics at the critical energy $1/6$ \cite{AZ01}; they subsequently extended their computer-assisted treatment to an explicitly specified interval near this energy \cite{AZ03}. Covering relations offer a general topological method for verifying itineraries \cite{ZG04}. Exponentially small separatrix splitting \cite{FS90}, numerical measures of chaos \cite{Simo14}, and long-lived asymptotic invariants for small energy \cite{CCS25} explain why low-energy certification requires both a careful dynamical argument and high-precision computations. The present goal is a quantitative positive-entropy lower bound at a specific much smaller energy, rather than a description of the total chaotic measure or a proof for all lower energies.
+
+The problem was also posed as Problem 30 in OpenPhysics-Bench \cite{OPB}. Its published community results include a point-energy certificate at $0.046050252$ \cite{PCR}. The present long-chain method is not an entry in that benchmark's bounded-size format. The comparison concerns the energy at which positive entropy is certified, and not the numerical value of entropy at differing energies. No priority or smallest-energy claim is needed for our statement.
+
+\section{Main result and notation}
+Let $(x,y)$ be canonical positions and $(p,q)=(p_x,p_y)$ the conjugate momenta. Consider
+\begin{equation}
+ H(x,y,p,q)=\tfrac12(x^2+y^2+p^2+q^2)+x^2y-\tfrac13 y^3.
+\end{equation}
+The equations are
+\[
+ x'=p,\quad y'=q,\quad p'=-x-2xy,\quad q'=y^2-y-x^2.
+\]
+At energy $E$ let $P_E$ be the first return to $x=0,p>0$ in the bounded component around the origin, written in coordinates $z=(y,q)$ with launch
+\[
+ p=\sqrt{2E-y^2-q^2+2y^3/3}.
+\]
+Entropy below means natural logarithms per iterate of this return map, not per unit of Hamiltonian time.
+
+\begin{theorem}[Computer-assisted]\label{thm:main}
+For each $E$ with $|E-1/50|\leq 10^{-180}$, there is a compact invariant set $K_E$ for $P_E$ in the interior of the section domain satisfying
+\[
+ h_{\mathrm{top}}(P_E|K_E)>\frac{2654}{2001327}\ (>0.001326).
+\]
+\end{theorem}
+
+We establish the theorem by reducing it to finitely many strict interval inequalities and documenting their verification. The two halves of the constructed cycle require $2,500$ and $2,493$ forward returns, respectively. The construction uses a reversible relation to produce the other half of each excursion without assuming contraction on its forward image. The decisive inequalities are uniform on each parallelogram, not merely along a candidate trajectory.
+
+\section{Confinement, reversibility and return times}
+Write $r=(x^2+y^2)^{1/2}$. The cubic potential has absolute value at most $r^3/3$. The potential at $r=1/3$ is therefore at least $7/162>0.041$; at any energy in our interval, the trajectories launched inside this disk remain there. The potential is nonnegative there, so their velocity norm is bounded by $0.3$.
+
+Since $x''+(1+2y)x=0$ with coefficient in $[1/3,5/3]$, nontrivial launches have only simple zeros. Sturm comparison bounds consecutive zero spacings below by $\pi/\sqrt{5/3}$ and above by $\pi\sqrt{3}$. The next positive crossing is the second zero after launch. At points with positive launch velocity the time of crossing is locally smooth by the implicit function theorem. Time reversal composed with reflection of $x$ induces $R(y,q)=(y,-q)$ on the section, and
+\begin{equation}\label{eq:rev}
+ P_E^{-1}=R P_E R.
+\end{equation}
+The map and its inverse are smooth on the interior section region used here, and no relevant box meets its boundary.
+
+\section{A certificate from alternating strips}
+A box $B=(z,u,v,w,h)$ denotes the set
+\[
+ B(\alpha,\beta)=z+\alpha u+\beta v,\qquad
+ |\alpha|\le w,\quad|\beta|\le h,
+\]
+where $u,v\in\R^2$, $[u,v]$ is nonsingular, and $w,h>0$. Its reflected, axis-swapped box is
+$\widehat B=(Rz,Rv,Ru,h,w)$.
+\subsection{Ordinary and reversed relations}
+For an ordinary step from $B$ to $B'$ write the return map in target coordinates as $F=B'^{-1}\circ P_E\circ B$. Here the inverse denotes the affine coordinate map, not an inverse restriction to the box.
+Assume that on the two exit edges, $F_1$ lies strictly beyond opposite target exit endpoints $\pm w'$, and that $|F_2|<h'$ throughout $B$. Then
+\[
+ F_1(\alpha,\beta)-\alpha'=0,\qquad
+ \beta'-F_2(\alpha,\beta)=0
+\]
+give one strictly sign-changing equation in the source exit variable and one in the target entry variable, uniformly in all other variables. Orient each equation so its lower face is negative and its upper face positive. Relation \eqref{eq:rev} yields a reversed relation from $\widehat B'$ to $\widehat B$, since reflecting a pair satisfying the original equations reverses the time orientation. Under the axis swap the variables assigned to these equations exchange roles; their endpoint signs still hold. This avoids requiring a forward covering inequality for the entire reflected image.
+
+\subsection{Reflection splice}
+At the end of an ordinary chain we permit a zero-time equality $B(\alpha,\beta)=\widehat B(\alpha',\beta')$. For $J=[u,-Ru]$, solving for the source exit and target entry gives
+\[
+ \binom{\alpha}{\beta'}=J^{-1}(Rz-z+Rv\alpha'-v\beta).
+\]
+Assume $J$ invertible and, for every row $b$ of $J^{-1}$,
+\begin{equation}\label{eq:splice}
+ |b\cdot(Rz-z)|+h\big(|b\cdot Rv|+|b\cdot v|\big)<w.
+\end{equation}
+Both equations then have the required strict endpoint signs for the assigned variables. The splice takes zero time; it does not supply an extra return.
+
+\begin{lemma}[Closed itineraries]\label{lem:miranda}
+Every finite cyclic sequence of these sign-verified ordinary, reversed and splice relations containing at least one ordinary or reversed step is realized by a periodic orbit, with one return consumed by each such step.
+\end{lemma}
+\begin{proof}
+Give each box occurrence a separate pair of coordinates. Each relation assigns one equation to the exit variable of its source and one to the entry variable of its target; in a cyclic list each variable receives exactly one equation. After orienting all signs as above, write the continuous system as $G(a)=0$ on the product rectangle. The continuous map $a\mapsto\operatorname{clip}(a-G(a))$, clipped componentwise to the product, has a fixed point by Brouwer's theorem. No coordinate of a fixed point can be at its lower or upper endpoint because of the strict signs. The fixed point therefore satisfies every equation. Ordinary and reversed equations implement $P_E$, and splice equations identify the point without a return, so the resulting orbit is periodic.
+\end{proof}
+
+\subsection{Variable-length returns and a marker observable}
+The verified geometry has two anchors $X,Y=\widehat X$ with disjoint momenta. Both have verified self-steps. Starting at $X$ there is a chain of $2,500$ ordinary steps, a splice, and $2,500$ reflected steps ending at $Y$. Starting at $Y$ the corresponding lengths are $2,493$, zero, and $2,493$. At either anchor one may insert any nonnegative number of self-steps.
+
+Start the clock at the first splice. The minimum time to the next splice is $g=2,500+2,493=4,993$ first returns in either direction around the cycle. Thus every ordered list of an even positive number of gaps, each at least $g$, is realized as a closed itinerary with exactly the specified gaps (insert the required self-steps at each anchor). All splice centres have $|q|<0.001$, all other centres have $|q|>0.032$, and the radius of each box is less than $10^{-13}$. Reflection does not change $|q|$. Record the bit $\mathbf{1}_{\{|q|<0.01\}}$. For two different ordered gap lists with the same total, the smaller of the first unequal partial sums is a strictly interior splice time for the list with that sum and precedes the other list's next splice. For instance, gaps $(4993,4994)$ and $(4994,4993)$ disagree at return $4993$. Their momentum magnitudes differ there by more than $0.03$, and hence their Euclidean section distance exceeds $0.03$. The separation concerns actual orbits, not just plotted centre points.
+
+Let $a_n$ be the number of even positive lists of gaps of total $n$ with each gap at least $g$. All corresponding orbit points start at the first splice, and any two differ by more than $0.03$ at some time $0\leq k<n$. The closure of the union of all these periodic orbits is compact and invariant: they lie in finitely many closed boxes contained in the interior, and $P_E,P_E^{-1}$ are continuous there. For this compact set $K_E$, $a_n$ is a lower bound for the number of $(n,0.03)$-separated points. The nonnegative generating series satisfies
+\[
+ \sum_{n\geq1} a_n X^n
+ =\sum_{m\ge1}\left(\frac{X^g}{1-X}\right)^{2m},\quad 0<X<1.
+\]
+Take $s=1001327/1000000$. Exact integer arithmetic gives
+\[
+ (1001327-1000000)\,1001327^{4992}<1000000^{4993},
+\]
+or $(s-1)s^{g-1}<1$. The series diverges at $X=1/s$. Consequently $\limsup n^{-1}\log a_n\ge \log s$ (otherwise it would converge there), and the separated-set definition gives
+\[
+ h_{\rm top}(P_E|K_E)\ge\log s>
+ \frac{2(s-1)}{s+1}=\frac{2654}{2001327}.
+\]
+The strict logarithmic inequality follows by differentiating the difference for $s>1$. This completes the topological part of Theorem~\ref{thm:main}, subject to the verified inequalities and common domain.
+
+\section{Uniform bounds for the section map}
+We use operator norms induced by the Euclidean norm. The interval calculations check central positive $x$-component $p$ at launch and crossing above $0.0101$, central section position norm below $0.332$, and return times between $1$ and $7.99$. Work within a section distance $10^{-13}$ of a verified source centre. The launch radicand changes by less than $2\cdot10^{-13}$ under this position perturbation, hence the launch speed exceeds $0.01$. The gradient and Hessian of the radicand are bounded by $1.6$ and $4$; differentiation of the square root gives uniform first and second launch derivative bounds $100$ and $10^6$.
+
+For the flow from the section launch, write $\Phi(z,t)$ and its vector field $f$. The linear oscillator contribution to $Df$ is skew-symmetric. Its remaining lower-left block is
+\[
+ 2\begin{pmatrix}-y&-x\\-x&y\end{pmatrix},
+\]
+of norm $2r$, so the symmetric part of $Df$ has norm $r\leq1/3$. On a time interval of length at most eight, the variational propagator has norm $\leq e^{8/3}<15$. The quadratic force has bilinear second derivative of operator norm at most $2$ (equivalently, the norm of twice complex multiplication after orthogonal sign changes). Also $\norm{Df}<2$, $\norm f<1$; the acceleration norm is at most $4/9$. Fixed-time derivatives with respect to section coordinates satisfy
+\[
+ \norm{D_z\Phi}\le1500,\quad
+ \norm{D_z^2\Phi}\le15\cdot10^6+
+ 8\cdot15\cdot2\cdot1500^2<6\cdot10^8.
+\]
+At the central return time $T$, nearby section launches change position and velocity by at most $1500\cdot10^{-13}$. Within $10^{-6}$ of $T$, the $x$-component $p$ remains greater than $0.009$, and the two endpoint signs are opposite since $0.009\cdot10^{-6}>1500\cdot10^{-13}$. Unique simple zero continuation keeps this crossing the first positive one. This constructs a smooth return time $\tau(z)$ on the perturbation ball.
+
+Implicit differentiation gives $\norm{D\tau}<2\cdot10^5$. The numerator bound in the second differentiation is
+\[
+ M=6\cdot10^8+2(3000)(2\cdot10^5)+2(2\cdot10^5)^2
+ <9\cdot10^{10};
+\]
+here $\norm{\Phi_{zt}}\le3000$ and $\norm{\Phi_{tt}}\le2$. In particular $\norm{D^2\tau}\le M/0.009$. The chain rule for the output section coordinates gives
+\begin{equation}\label{eq:hess}
+ \norm{D^2P_E}\le M+M/0.009<10^{14}.
+\end{equation}
+Consequently, if $\rho=w\norm u+h\norm v<10^{-13}$, then the norm of the error relative to the linearization at a box centre is at most $10^{14}\rho^2/2$.
+
+\subsection{Energy perturbation}
+Hold the boxes and frames fixed. Changing the energy by $|\Delta E|\le10^{-180}$ changes the radicand by at most $2|\Delta E|$. The previous domain and root estimates have strict reserves and remain valid. The norm of the derivative of the launch with respect to $E$ is at most $100$, that of the fixed-time flow at most $1500$, and $|\partial_E\tau|<2\cdot10^5$. Target inverse-frame row norms are $<2$, confirmed by column norms $<1.1$ and determinant magnitudes $>0.9$. Each target coordinate changes by at most $2(1500+200000)|\Delta E|\le403000\cdot10^{-180}<10^{-174}$. The verifier checks absolute ordinary-edge slack above that value. The reflection identity and marker tests are independent of energy. This establishes the stated local interval, but does not imply any result at a continuum of macroscopically separated energies.
+
+\section{Interval computation}
+\subsection{Taylor enclosures and section events}
+All central orbit enclosures use Arb ball arithmetic \cite{Johansson}. Initial values are exact dyadic choices obtained from the decimal centre strings by taking the Arb midpoint at the indicated precision. Let $B_n$ bound the magnitude of either position derivative divided by $n!$, uniformly in time in the trapped disk. The equations imply
+\[
+ B_0=1/3,\quad B_1=3/10,\quad
+ (n+1)(n+2)B_{n+2}=B_n+2\sum_{i=0}^nB_iB_{n-i}.
+\]
+At each dyadic step $d$, Taylor polynomials of orders $N$ in position and $N-1$ in velocity therefore have rigorous remainder bounds $B_{N+1}d^{N+1}$ and $(N+1)B_{N+1}d^N$ respectively. Each fixed step endpoint must have a definite sign of $x$; Sturm separation ensures that no pair of zeros fits between these endpoints. On the step containing the positive return, a Newton iterate proposes a time $c$; strict sign checks bracket the unique return. For completeness, using the sign of $x$ on the segment from $c$ to the unique zero and $x''=-(1+2y)x$ shows that $p$ on that segment is at least $p(c)>0$. Writing $T$ in global time and $t_k$ for the step origin, $|(T-t_k)-c|\le|x(c)|/p(c)$, within the verified interval radius chosen as four times the upper bound on this ratio, including rounding. Evaluating both section coordinates and derivatives on that time interval encloses the actual return rather than a fixed-time surrogate.
+
+The first route uses 704 bits, order 151 and steps $1/8$. For derivative columns we use two exact dyadic coordinate displacements of magnitude $2^{-316}$, computing each displaced launch's own first return before differencing, and inflate each divided difference by $10^{14}2^{-316}/2$ using \eqref{eq:hess}. Interval determinant containment of one acts as a symplectic consistency check, not a replacement for the derivative enclosure.
+
+The second route uses 736 bits, order 133 and steps $3/32$, propagating the direct variational equations. Their normalized derivative majorant can begin at $C_0=C_1=2000$, and
+\[
+ (n+1)(n+2)C_{n+2}=C_n+
+ 4\sum_{i=0}^nB_i C_{n-i}
+\]
+bounds each sensitivity component. In this second route the initial sign bracket and bisection precede interval Newton. At midpoint $m$ of a step-local interval $I$ containing the unique root, use the bound $p(I)\subseteq p(m)+[-\operatorname{rad}(I)/2,\operatorname{rad}(I)/2]$, since $|x''|\le4/9$. Require this derivative interval to be positive and $m-x(m)/p(I)$ to lie within the step. Each new enclosure retains the root by the mean-value theorem. At the crossing the time correction is $\delta\tau=-\delta x/p$, and the section sensitivity is
+\[
+ (\delta y+q\,\delta\tau,\;\delta q+(y^2-y-x^2)\delta\tau).
+\] The two numerical methods share the Arb library and the geometric verifier but use different time grids and derivative calculations.
+
+\subsection{Whole-box inequalities}
+At $E_0=1/50$, if $F$ represents $P_{E_0}$ in target coordinates, set $M'=[u',v']$ and let
+\[
+ F_0=(M')^{-1}(P_E(z)-z'),\qquad
+ L=(M')^{-1}DP_E(z)[u,v].
+\]
+With $w,h$ source half-widths, the exit margin is bounded below by
+\[
+ |L_{11}|w-|F_{0,1}|-|L_{12}|h-
+ \tfrac12\,10^{14}\rho^2\norm{((M')^{-1})_1}.
+\]
+The entry magnitude has upper bound
+\[
+ |F_{0,2}|+|L_{21}|w+|L_{22}|h+
+ \tfrac12\,10^{14}\rho^2\norm{((M')^{-1})_2}.
+\]
+All quantities are enclosed at the actual chosen dyadic centres at $E_0$. Source and target frames satisfy the stated nonsingularity, inverse-row and radius bounds. The strict absolute slack is then consumed only by the uniform $10^{-174}$ energy-coordinate bound, with the same charts. A strict exit lower bound greater than $w'$ and entry upper bound less than $h'$ verify the signs from Lemma~\ref{lem:miranda}. Width proposals, eigenvectors and shooting estimates are not assumed to be correct: every selected frame and box is checked. Identity splices use \eqref{eq:splice} directly.
+
+\section{Certificate and reproduction}
+The finite input data comprise two centre lists. Exploratory shooting in probe.cpp, multiple.py and fast\_centres.cpp supplies candidate centres only; it is distinct from the verifier. The negative anchor and its exact reflected counterpart define the anchor boxes. Neither the input coordinates nor unvalidated orbit searches are accepted as proof of a covering. We report conservative display values from the interval verification; decisions use full interval arithmetic.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Negative arc & Positive arc\\
+\midrule
+Forward returns to splice & 2500 & 2493\\
+Forward checks including self-step & 2501 & 2494\\
+Exit ratio lower (rounded down) & 1.0216 & 1.0216\\
+Entry ratio lower (rounded down) & 1.00049 & 1.00049\\
+Absolute margin lower & $1.60\,10^{-161}$ & $1.07\,10^{-161}$\\
+Splice determinant lower & $1.70\,10^{-53}$ & $3.70\,10^{-54}$\\
+Splice ratio lower & $2.41\,10^{18}$ & $7.61\,10^{17}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two lists share the anchor computations, giving 4,993 distinct source-centre enclosures, 4,995 forward checks including the two self-steps, and a no-wait circuit of 9,986 returns. The original numerical verification also computed a full direct-variational run and reported all 39,944 scalar interval pairs overlapping. These calculations used different dyadic precisions and reconstructed charts, and the two routes share Arb and geometry checks. A separate fresh full bridge replay (Python 3.12, python-flint 0.8.0, six CPU workers) exited successfully and reproduced the original report byte for byte. A fresh targeted cross-check included both anchors, splice-neighbouring sources, periodic sample indices and the lowest-margin sources; all 648 fields on 81 centres overlapped the full replay. It is not a second full independent variational replay. The analytic estimates above and the strict margin diagnostics establish the hypotheses used in the topological argument. We rely on the rigor of the interval arithmetic library; no formal proof-assistant certification of that library is asserted.
+
+\paragraph{Reproduction.} From the accompanying code directory:
+\begin{verbatim}
+python -B bridge.py centres50 --denominator 50 --jobs 4 \
+        --save-enclosures first-cache.json --report first.json
+python -B variational.py centres50 --denominator 50 --jobs 4 \
+        --save second-cache.json --report second.json
+python -B inspect_runs.py centres50 first-cache.json \
+        second-cache.json --denominator 50
+\end{verbatim}
+The code and data package must be delivered with the final submission. The audited centre SHA-256 values are
+\begin{verbatim}
+neg.json 2f29348a15a6ab4ce41562bd063682345fcbcea5f71f0df5d743172e63c742ad
+pos.json f5adb51a3d265f35c46e74fb9edc847893c537451f156ba075f0aa158f3b15a8
+\end{verbatim}
+The independent report matches SHA-256
+\begin{verbatim}
+c3af7ae7c1b16f53100fcfa882448ddecb33adbdd923d25e8c95cc4bdf12808c
+\end{verbatim}
+The primary proof requires only one full validated route together with the analytic estimates and strict box inequalities; the second route gives additional computational replication. Code, exact centre lists and verification reports are currently in the private author archive, pending author approval of the reproducibility package and final submission.
+
+\section{Conclusion}
+The certificate gives a local, quantitative positive-entropy result at $1/50$. Its use of reversible chains with zero-time splices and variable waiting intervals supplies a transparent one-bit marker for orbit separation, even when long chains have extremely small geometric margins. The construction does not determine the least energy for chaos, nor estimate the measure of the chaotic region. A shorter certificate, larger energy window or proof over a nontrivial macroscopic range is a separate question.
+
+\section*{Acknowledgments and AI disclosure}
+This study was motivated in part by the H\'enon--Heiles task from OpenPhysics-Bench. The research direction and observation tools are Sharma's, including the Topological ML Toolkit (\url{https://github.com/teerthsharma/topological-ml-toolkit}) and related observation essays (\url{https://teerth.blog/}). Codex/Astra assisted with exploratory search, proof construction, verifier implementation and original replays; ChatGPT/Dot assisted with independent computation checks, proof audit, literature review and drafting. No AI system is an author.
+
+\begin{thebibliography}{10}
+\bibitem{HH} M H\'enon and C Heiles 1964 The applicability of the third integral of motion: Some numerical experiments \emph{Astron. J.} \textbf{69} 73 \href{https://doi.org/10.1086/109234}{doi:10.1086/109234}.
+\bibitem{AZ01} G Arioli and P Zgliczy\'nski 2001 Symbolic dynamics for the H\'enon--Heiles Hamiltonian on the critical level \emph{J. Differential Equations} \textbf{171} 173--202 \href{https://doi.org/10.1006/jdeq.2000.3835}{doi:10.1006/jdeq.2000.3835}.
+\bibitem{AZ03} G Arioli and P Zgliczy\'nski 2003 The H\'enon--Heiles Hamiltonian near the critical energy level---some rigorous results \emph{Nonlinearity} \textbf{16} 1833--1852 \href{https://doi.org/10.1088/0951-7715/16/5/316}{doi:10.1088/0951-7715/16/5/316}.
+\bibitem{ZG04} P Zgliczy\'nski and M Gidea 2004 Covering relations for multidimensional dynamical systems \emph{J. Differential Equations} \textbf{202} 32--58 \href{https://doi.org/10.1016/j.jde.2004.03.013}{doi:10.1016/j.jde.2004.03.013}.
+\bibitem{FS90} E Fontich and C Sim\'o 1990 The splitting of separatrices for analytic diffeomorphisms \emph{Ergodic Theory Dynam. Systems} \textbf{10} 295--318 \href{https://doi.org/10.1017/S0143385700005563}{doi:10.1017/S0143385700005563}.
+\bibitem{Simo14} C Sim\'o 2014 Measuring the total amount of chaos in some Hamiltonian systems \emph{Discrete Contin. Dyn. Syst.} \textbf{34} 5135--5164 \href{https://doi.org/10.3934/dcds.2014.34.5135}{doi:10.3934/dcds.2014.34.5135}.
+\bibitem{CCS25} O Costin, R Costin and K Sehgal 2025 Long time evolution of the H\'enon--Heiles system for small energy \emph{J. Math. Phys.} \textbf{66} 092708 \href{https://doi.org/10.1063/5.0257550}{doi:10.1063/5.0257550}.
+\bibitem{Johansson} F Johansson 2017 Arb: efficient arbitrary-precision midpoint-radius interval arithmetic \emph{IEEE Trans. Comput.} \textbf{66} 1281--1292 \href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+\bibitem{OPB} OpenRSI Foundation 2026 OpenPhysics-Bench, Problem 30 \url{https://openrsi.foundation/openrsi-physics/tasks/henon-heiles-chaos/}.
+\bibitem{PCR} M Alramadan 2026 Positive entropy and paired periodic orbits at $E=0.046050252$, Physics Commons PCR-10336 \url{https://openrsi.foundation/openrsi-physics/commons/r/PCR-10336/}.
+\end{thebibliography}
+\end{document}

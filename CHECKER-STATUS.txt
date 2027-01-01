@@ -1,0 +1,5 @@
+Official Problem 30 checker: NOT RUN on a conforming certificate.
+Existing proof is outside the specified 200-h-set one-return format.
+No official JSON verdict, milestone, score, or acceptance is asserted.
+Independent own-verifier evidence is provided in code/.
+Requested route: alternative-format expert mathematical review; eligibility to be determined by Commons maintainers.

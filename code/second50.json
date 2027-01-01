@@ -1,0 +1,67 @@
+{
+  "energy": "1/50",
+  "sha256": [
+    "2f29348a15a6ab4ce41562bd063682345fcbcea5f71f0df5d743172e63c742ad",
+    "f5adb51a3d265f35c46e74fb9edc847893c537451f156ba075f0aa158f3b15a8"
+  ],
+  "bits": 736,
+  "order": 133,
+  "length": 9986,
+  "block_entropy_bound": "log(2)/9986",
+  "markers": {
+    "min_gap": 4993,
+    "base": "1001327/1000000",
+    "entropy_strict_lower": "2654/2001327"
+  },
+  "energy_radius": "1e-180",
+  "arcs": [
+    {
+      "minimum_absolute_slack": "1.601038822e-161",
+      "half_steps": 2500,
+      "forward_links_including_loop": 2501,
+      "minimum_exit_ratio": "1.0216263492531",
+      "minimum_entry_ratio": "1.0005000000000",
+      "terminal_center": [
+        "0.21511598068474096547288111815276",
+        "4.0125115934748035265713645654477e-438"
+      ],
+      "terminal_exit": [
+        "8.533577767119387532711070e-54",
+        "1.000000000000000000000000"
+      ],
+      "terminal_sizes": [
+        "1.00000000000e-86",
+        "3.53660182627e-158"
+      ],
+      "splice_determinant_bound": "1.7067155534238775e-53",
+      "splice_margin_ratio": "2.412931448414e+18",
+      "minimum_return_speed": "0.019011217395873",
+      "maximum_return_time": "6.3885744111499"
+    },
+    {
+      "minimum_absolute_slack": "1.078015780e-161",
+      "half_steps": 2493,
+      "forward_links_including_loop": 2494,
+      "minimum_exit_ratio": "1.0216263492531",
+      "minimum_entry_ratio": "1.0005000000000",
+      "terminal_center": [
+        "-0.18800821246322293253412896505705",
+        "-1.5826567639191690180888181945869e-468"
+      ],
+      "terminal_exit": [
+        "-1.853479431148509992918791e-54",
+        "1.000000000000000000000000"
+      ],
+      "terminal_sizes": [
+        "1.00000000000e-86",
+        "2.43533747302e-158"
+      ],
+      "splice_determinant_bound": "3.7069588622970200e-54",
+      "splice_margin_ratio": "7.610770382679e+17",
+      "minimum_return_speed": "0.014918115333060",
+      "maximum_return_time": "6.3885744111499"
+    }
+  ],
+  "time_step": "3/32",
+  "method": "direct variational equation"
+}

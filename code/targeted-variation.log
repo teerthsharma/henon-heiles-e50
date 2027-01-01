@@ -1,0 +1,11 @@
+{"minimum_absolute_slack": "1.601038826e-161", "half_steps": 2500, "forward_links_including_loop": 2501, "minimum_exit_ratio": "1.0216263492531", "minimum_entry_ratio": "1.0005000000000", "terminal_center": ["0.21511598068474096547288111815276", "4.0125115934748035265713645654477e-438"], "terminal_exit": ["8.533577767119387532711070e-54", "1.000000000000000000000000"], "terminal_sizes": ["1.00000000000e-86", "3.53660183389e-158"], "splice_determinant_bound": "1.7067155534238775e-53", "splice_margin_ratio": "2.412931443215e+18", "minimum_return_speed": "0.019011217395873", "maximum_return_time": "6.3885744111499"}
+{"minimum_absolute_slack": "1.078015783e-161", "half_steps": 2493, "forward_links_including_loop": 2494, "minimum_exit_ratio": "1.0216263492531", "minimum_entry_ratio": "1.0005000000000", "terminal_center": ["-0.18800821246322293253412896505705", "-1.5826567639191690180888181945869e-468"], "terminal_exit": ["-1.853479431148509992918791e-54", "1.000000000000000000000000"], "terminal_sizes": ["1.00000000000e-86", "2.43533747779e-158"], "splice_determinant_bound": "3.7069588622970200e-54", "splice_margin_ratio": "7.610770367756e+17", "minimum_return_speed": "0.014918115333060", "maximum_return_time": "6.3885744111499"}
+completed 10 of 81
+completed 20 of 81
+completed 30 of 81
+completed 40 of 81
+completed 50 of 81
+completed 60 of 81
+completed 70 of 81
+completed 80 of 81
+PASS 81 648 elapsed 132.63580402700063
