@@ -1,0 +1,361 @@
+[
+  {
+    "label": "Saddles on the section at 1/25",
+    "command": [
+      "& \"$out/hh/probe.exe\" 0.04 1 8",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "0.104721285736556 -0.219172568693226 tr 2.04876735728489 D 1.24657272540545 0.0114124787297811 -0.000530246983996507 0.802194631879441 T 6.49438527013026 mu 1.24655910723217 dir 0.999999288053613 -0.00119326957013876\n0.104721285736557 0.219172568693226 tr 2.04876735728489 D 0.802194631879441 0.0114124787297857 -0.000530246983993975 1.24657272540545 T 6.49438527013026 mu 1.24655910723216 dir 0.0256742322629492 0.999670362568436\n2026-12-31T10:52:11.8117794+05:30"
+    ],
+    "clock": "2026-12-31T10:52:11.8117794+05:30"
+  },
+  {
+    "label": "Early uncertainty in the separation",
+    "message": "At \\(1/25\\), one candidate connection passes within roughly \\(10^{-9}\\) of the next saddle. Ordinary double precision and higher precision disagree on the much smaller separation that matters for the proof. I’ll use interval bounds to check whether the crossing survives rounding. The standard covering certificate remains open.",
+    "clock": null
+  },
+  {
+    "label": "First shooting code at 1/25",
+    "command": [
+      "    def trial(d,n):\n        p=mid(add(z,mul(v,d)))\n        path=[p]\n        for i in range(times):\n            p=step(p,E,n)\n            path.append(p)\n        return path\n    d=(A('1e-7')*mu**(A(seed)-times)).mid()\n    der=None;before=None;g=None\n    for ix,n in enumerate([28,28,30,32,36,44,54,62,70,76,78,78]):",
+      "    jobs=[(-1,(1,25),dest,202,'66.5'),(1,(1,25),dest,199,'63.5')]",
+      "Set-Content -Encoding utf8 30/shoot.py"
+    ],
+    "output": [],
+    "clock": null
+  },
+  {
+    "label": "Initial shooting residuals",
+    "command": [
+      "Get-Date -Format o",
+      "Get-Content private/hh/shoot.log -Tail 5"
+    ],
+    "output": [
+      "2026-12-31T10:57:36.4121702+05:30\n-1 trial 0 28 1.073755264481812e-20 ['0.314917848246359893', '6.38289606538820060e-5'] error 6.3829e-5 seconds 5.07\n1 trial 1 28 1.074829019746294e-20 ['-0.259620486630820999', '-0.00614917257540793143'] error -0.0061492 seconds 5.05\n-1 trial 1 28 1.074829019746294e-20 ['0.314917228775149297', '0.000508582543780145125'] error 0.00050858 seconds 5.15\n1 trial 2 30 1.069512168380372e-20 ['-0.259678493051398905', '1.34293489029877928e-5'] error 1.3429e-5 seconds 5.53\n-1 trial 2 30 1.073601164132476e-20 ['0.314917858159890991', '-3.67110103178597208e-8'] error -3.6711e-8 seconds 5.63"
+    ],
+    "clock": "2026-12-31T10:57:36.4121702+05:30"
+  },
+  {
+    "label": "Short paths approach the reversing line",
+    "command": [
+      "Get-Content \"$hh/shoot.log\" -Tail 3",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "-1 trial 5 44 1.073601252705466e-20 ['0.314917858159894270', '-2.06349470095202569e-29'] error -2.0635e-29 seconds 12.08\n1 trial 6 54 1.069523724426996e-20 ['-0.259678493328026626', '-2.05530330145662581e-34'] error -2.0553e-34 seconds 16.82\n-1 trial 6 54 1.073601252705466e-20 ['0.314917858159894270', '-1.46231709275792985e-44'] error -1.4623e-44 seconds 17.18\n2026-12-31T10:58:21.5585982+05:30"
+    ],
+    "clock": "2026-12-31T10:58:21.5585982+05:30"
+  },
+  {
+    "label": "Symmetry and the length constraint",
+    "message": "I’m testing a proof that uses the symmetry of the return map to connect two saddles. The first numerical paths cross the symmetry line, but the proof needs bounds along the entire paths. This approach may exceed the official checker’s 200-set limit, so I’ll report the mathematical result and the checker verdict separately.",
+    "clock": null
+  },
+  {
+    "label": "Longer trial and a failed run",
+    "command": [
+      "Get-Content private/hh/long.log -Tail 3",
+      "Get-Content private/hh/shoot.log -Tail 3",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "1 trial 0 36 1.166261152994106e-32 ['-0.259641551922795624', '-0.00490732736089417939'] error -0.0049073 seconds 13.86\n-1 trial 0 36 1.166261152994106e-32 ['0.314917848246359893', '6.38289606538820112e-5'] error 6.3829e-5 seconds 14.03",
+      "NameError: name 'mag' is not defined\n2026-12-31T10:58:49.2426704+05:30"
+    ],
+    "clock": "2026-12-31T10:58:49.2426704+05:30"
+  },
+  {
+    "label": "Reflection and strip matching",
+    "command": [
+      "def reflect(v):return v[0],-v[1]",
+      "def splice(box):\n    # An identity edge into the axis-swapped reflection. Solve for\n    # source exit alpha and target entry beta' at given beta and alpha'.\n    box.valid()\n    z,u,v,w,h=box.z,box.u,box.v,box.w,box.h\n    ru=reflect(u);rv=reflect(v)\n    angle=abs(dot(perp(u),ru))\n    check(angle>0,'zero crossing angle')\n    J=inv(matrix(u,mul(ru,-1)))\n    delta=sub(reflect(z),z)\n    need=[abs(dot(b,delta))+h*(abs(dot(b,v))+abs(dot(b,rv))) for b in J]\n    check(all(x<w for x in need),'symmetric strips miss '+str((fmt((angle,w,h),9),fmt(need))))\n    return angle.lower(),(w/max(x.upper() for x in need)).lower()",
+      "def evaluate_certificate(paths,sums,enclosures,verbose):\n    obs=[unpack(row) for row in enclosures];a,c=obs[:2]\n    p=getpoint(paths[0]['anchor']);q=reflect(p)\n    u=direction(eigen(a[1])[1]);v=direction(eigen(c[1])[1])\n    radius=A('2e-32').mid()\n    X=Box(p,u,reflect(v),radius,radius);Y=Box(q,v,reflect(u),radius,radius)\n    X.valid();Y.valid()\n    check(norm(sub(p,q))>X.radius()+Y.radius(),'overlapping anchors')\n    result=[];i=2\n    for s,obj,b,e in zip((-1,1),paths,(X,Y),(a,c)):\n        trajectory=[getpoint(row) for row in obj['path']]\n        n=len(trajectory)-1\n        result.append(half(s,b,e,trajectory,obs[i:i+n],verbose))\n        i+=n\n    check(i==len(obs),'wrong number of enclosures')\n    length=2*sum(len(o['path']) for o in paths)\n    return dict(energy='1/25',sha256=sums,bits=PREC,order=ORDER,length=length,\n          block_entropy_bound='log(2)/'+str(length),arcs=result)",
+      "Set-Content -Encoding utf8 30/bridge.py"
+    ],
+    "output": [],
+    "clock": null
+  },
+  {
+    "label": "Residuals after extending the paths",
+    "command": [
+      "Get-Date -Format o",
+      "Get-Content private/hh/long2.log -Tail 2"
+    ],
+    "output": [
+      "2026-12-31T11:01:53.2925933+05:30\n1 trial 4 76 1.161665058384360e-32 ['-0.259678493328026626', '-2.67011110533375564e-65'] error -2.6701e-65 seconds 37.02\n-1 trial 4 76 1.166093872834652e-32 ['0.314917858159894270', '2.39463307876471553e-66'] error 2.3946e-66 seconds 37.79"
+    ],
+    "clock": "2026-12-31T11:01:53.2925933+05:30"
+  },
+  {
+    "label": "Two halves of the 1/25 bridge",
+    "command": [
+      "Get-Content private/hh/bridge.json",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "  \"energy\": \"1/25\",",
+      "  \"bits\": 400,\n  \"order\": 78,\n  \"length\": 1306,\n  \"block_entropy_bound\": \"log(2)/1306\",\n  \"arcs\": [\n    {\n      \"half_steps\": 328,\n      \"forward_links_including_loop\": 329,\n      \"minimum_exit_ratio\": \"1.2223679883506\",\n      \"minimum_entry_ratio\": \"1.0030000000000\",\n      \"terminal_center\": [\n        \"0.31491785815989427027802502723592\",\n        \"-3.2438572001350928763404457173337e-83\"\n      ],",
+      "      \"splice_determinant_bound\": \"1.6057818310137917e-16\",\n      \"splice_margin_ratio\": \"4041796.379690\",\n      \"minimum_return_speed\": \"0.040591819548203\",\n      \"maximum_return_time\": \"6.4943852701303\"\n    },\n    {\n      \"half_steps\": 325,\n      \"forward_links_including_loop\": 326,\n      \"minimum_exit_ratio\": \"1.2465591071643\",\n      \"minimum_entry_ratio\": \"1.0030000000000\",\n      \"terminal_center\": [\n        \"-0.25967849332802662562466894606167\",\n        \"1.4626960704198539079084796941188e-81\"\n      ],",
+      "2026-12-31T11:03:09.0561694+05:30"
+    ],
+    "clock": "2026-12-31T11:03:09.0561694+05:30"
+  },
+  {
+    "label": "Check of the two interval runs",
+    "message": "Both interval calculations passed at \\(1/25\\). They agreed on all 5,224 enclosed quantities across 653 centers. The two calculations share the final geometric check, so I’m testing that step with deliberately broken inputs and writing out the argument that turns the crossings into positive entropy.",
+    "clock": null
+  },
+  {
+    "label": "Flight search at 1/50",
+    "command": [
+      "g++ -O3 -std=c++20 30/trace.cpp -lquadmath -o \"$hh/tiny.exe\"",
+      "foreach ($k in 1,2){& \"$hh/tiny.exe\" 0.02 $k 1e-6 265 15"
+    ],
+    "output": [
+      "135 0.078025004658802924 -0.16696526258393815 1\n150 0.14244477882525747 -0.14217961544693875 1\n165 0.12849590794130725 0.15147358019527407 2\n180 0.074835297505410667 0.16698595581954614 2",
+      "135 0.038391018026629954 0.1863123691444579 2\n150 -0.18737263726216391 -0.016811129097660728 0\n165 0.039321503216113239 -0.18575100904574457 1\n180 0.051602405552950405 -0.17162043978447686 1"
+    ],
+    "clock": null
+  },
+  {
+    "label": "Original trial comparison and extension length",
+    "command": [
+      "    cli.add_argument('--tail',type=int,default=2342)",
+      "    for k,flight in ((-1,157),(1,150)):",
+      "            check(norm(sub(p,first(q,A(1)/50,158,A(1)/8)))<A('1e-164'),'discovery mismatch')"
+    ],
+    "output": [],
+    "clock": null
+  },
+  {
+    "label": "Library load failure",
+    "command": [
+      "Get-Content private/hh/mt.log -Tail 8",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "FileNotFoundError: Could not find module ",
+      "2026-12-31T11:34:14.4120003+05:30"
+    ],
+    "clock": "2026-12-31T11:34:14.4120003+05:30"
+  },
+  {
+    "label": "Static build and failed comparison",
+    "command": [
+      "g++ -O3 -Wall -Wextra -std=c++20 -shared 30/fast_centres.cpp -o \"$hh/fast.dll\" -static -lgmp",
+      "python -B 30/multiple.py \"$hh/fast.dll\" \"$hh/e50\" --trial *> \"$hh/mt.log\"",
+      "Get-Content \"$hh/mt.log\" -Tail 15"
+    ],
+    "output": [
+      "anchor -1 ['0.0529054585137214617191289399488', '-0.164022176335936487192883335293'] error 3.6316149e-196 mu 1.0778029234981950844 dir ['0.967781821931276456', '-0.251790280073276674']",
+      "ArithmeticError: discovery mismatch"
+    ],
+    "clock": null
+  },
+  {
+    "label": "Revised comparison and forward and backward correction code",
+    "command": [
+      "def approx(z,bits,order,den=50):",
+      "def saddle(orientation):\n    z=A('.0529054585137221'),A('.164022176335937')*orientation\n    for bits,n in [(160,53),(240,80),(400,137),(656,207),(656,207),(656,207)]:\n        p,D=diff(z,bits,n)\n        z=mid(sub(z,mv(inv(shift(D,-1)),sub(p,z))))\n    mu,u=eigen(D)\n    if orientation*u[1]<0:u=mul(u,-1)\n    print('anchor',orientation,fmt(z,30),'error',txt(norm(sub(p,z)),8),'mu',txt(mu,20),'dir',fmt(u,18),flush=True)\n    return z,mu.mid(),mid(u)\n\ndef initialize(z,mu,u,flight,tail):\n    d=A('1e-6').mid()\n    def path(d):\n        pts=[mid(add(z,mul(u,d)))]\n        for i in range(flight):pts.append(approx(pts[-1],124,39))\n        return pts\n    x=d*1.0001;g=path(x)[-1][1]\n    for j in range(12):\n        pts=path(d);f=pts[-1][1]\n        print('initial',j,txt(d,11),txt(f,7),flush=True)\n        if abs(f)<A('1e-22'):break\n        x,g,d=d,f,(d-f*(d-x)/(f-g)).mid()\n        if not (A('8e-7')<d<A('1.25e-6')):raise ValueError('lost crossing')\n    check(abs(f)<A('1e-18'),'no point shot')\n    return [mid(add(z,mul(u,d*mu**(-k))))for k in range(tail,0,-1)]+pts\n\ndef correct(pool,pts,z,u,bits,n):\n    # Each correction is alpha_i*u_i + beta_i*perp(u_i).\n    # Propagate the tangent, and solve the perpendicular equation forward.\n    t0=time.perf_counter()\n    beta=dot(perp(u),sub(z,pts[0])).mid()\n    back=[];err=A(0)\n    for i,(p,D) in enumerate(pool.map(lambda x:diff(x,bits,n),pts[:-1])):\n        T=mv(D,u);V=mv(D,perp(u))\n        w=mid(unit(T))\n        g=sub(p,pts[i+1])\n        err=max(err,norm(g).upper())\n        h=add(g,mul(V,beta))\n        back.append((u,beta,dot(w,T).mid(),dot(w,h).mid()))\n        beta=dot(perp(w),h).mid()\n        u=w\n        if (i+1)%500==0:print('  links',i+1,'of',len(pts)-1,'seconds',round(time.perf_counter()-t0,2),flush=True)\n    # The last point lies on the fixed line of the reversing involution.\n    alpha=(-(pts[-1][1]+beta*u[0])/u[1]).mid()\n    def update(a,u,beta,alpha):\n        return mid(add(a,add(mul(u,alpha),mul(perp(u),beta))))\n    new=pts[:]\n    new[-1]=update(pts[-1],u,beta,alpha)\n    for i in range(len(back)-1,-1,-1):\n        u,beta,rate,offset=back[i]\n        alpha=((alpha-offset)/rate).mid()\n        new[i]=update(pts[i],u,beta,alpha)\n    change=max(norm(sub(a,b)).upper() for a,b in zip(pts,new))\n    print(bits,n,'initial residual',txt(err,7),'update',txt(change,7),'launch',txt(norm(sub(new[0],z)),7),'arrival',fmt(new[-1],19),'seconds',round(time.perf_counter()-t0,2),flush=True)\n    return new,change\n\ndef save(path,points,z,k,tail):\n    d=dict(energy=1,denominator=50,direction=k,flight=len(points)-1,extension=tail,\n           anchor=fmt(z,186),path=[fmt(p,186) for p in points])\n    dest=path.with_suffix('.tmp')\n    dest.write_text(json.dumps(d,indent=1)+'\\\\n')\n    dest.replace(path)",
+      "    cli.add_argument('--tail',type=int,default=2342)",
+      "    for k,flight in ((-1,157),(1,150)):",
+      "            check(sum(abs(e)for e in sub(p,first(q,A(1)/50,158,A(1)/8)))<A('1e-164'),'discovery mismatch')",
+      "        out=dest/('neg.json' if k<0 else 'pos.json')\n        if args.resume:\n            pts=[tuple(A(v).mid()for v in pair)for pair in json.loads(out.read_text())['path']]\n        else:pts=initialize(z,mu,u,flight,args.tail)\n        if args.trial:continue\n        with ThreadPoolExecutor(args.jobs)as pool:\n            for b,n in [(144,48),(218,72),(375,125),(630,201),(656,207),(656,207)][args.resume:]:\n                pts,delta=correct(pool,pts,z,u,b,n)\n                save(out,pts,z,k,args.tail)\n                if delta<A('1e-162'):break\n            else:raise ArithmeticError('correction check')",
+      "repo/research/astra/30/multiple.py"
+    ],
+    "output": [],
+    "clock": null
+  },
+  {
+    "label": "Second trial with both orientations",
+    "command": [
+      "python -B 30/multiple.py \"$hh/fast.dll\" \"$hh/e50\" --trial *> \"$hh/mt.log\"",
+      "Get-Content \"$hh/mt.log\" -Tail 15"
+    ],
+    "output": [
+      "initial 2 9.7277877101e-7 6.011449e-6\ninitial 3 9.7276778794e-7 1.869846e-9\ninitial 4 9.7276778452e-7 -1.056037e-14\ninitial 5 9.7276778452e-7 1.854916e-23\nanchor 1 ['0.0529054585137214617191289399488', '0.164022176335936487192883335293'] error 1.8444077e-196 mu 1.0778029234981950844 dir ['-0.0171499750713885473', '0.999852928362492096']",
+      "timing 656 207 0.13756589999684365 ['0.05285151795943616948052210', '0.1661736753625142107771242']\ninitial 0 1.0000000000e-6 -0.01681113\ninitial 1 9.8517063324e-7 0.0002111688\ninitial 2 9.8535459786e-7 -2.079620e-6\ninitial 3 9.8535280382e-7 -1.914530e-10\ninitial 4 9.8535280365e-7 1.743136e-16"
+    ],
+    "clock": null
+  },
+  {
+    "label": "Iteration of the second shooting parameter",
+    "command": [
+      "Get-Content private/hh/mt.log -Tail 8",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "initial 0 1.0000000000e-6 -0.01681113\ninitial 1 9.8517063324e-7 0.0002111688\ninitial 2 9.8535459786e-7 -2.079620e-6\ninitial 3 9.8535280382e-7 -1.914530e-10\ninitial 4 9.8535280365e-7 1.743136e-16\ninitial 5 9.8535280365e-7 -1.461196e-26",
+      "2026-12-31T11:35:15.8123765+05:30"
+    ],
+    "clock": "2026-12-31T11:35:15.8123765+05:30"
+  },
+  {
+    "label": "Start of the 2,499-link corrections",
+    "command": [
+      "Get-Content private/hh/m50.log -Tail 3",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "initial 5 9.7276778452e-7 1.854916e-23\n  links 500 of 2499 seconds 0.96\n  links 1000 of 2499 seconds 1.91",
+      "2026-12-31T11:35:32.1487422+05:30"
+    ],
+    "clock": "2026-12-31T11:35:32.1487422+05:30"
+  },
+  {
+    "label": "First correction of the upper path",
+    "command": [
+      "Get-Content private/hh/m50.log -Tail 6",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "  links 1500 of 2499 seconds 2.85\n  links 2000 of 2499 seconds 3.75\n144 48 initial residual 1.007281e-12 update 5.125298e-12 launch 9.725315e-42 arrival ['0.2151159806847409655', '9.598059608932038111e-240'] seconds 4.61\n  links 500 of 2499 seconds 2.19\n  links 1000 of 2499 seconds 4.38\n  links 1500 of 2499 seconds 6.58",
+      "2026-12-31T11:35:41.6643064+05:30"
+    ],
+    "clock": "2026-12-31T11:35:41.6643064+05:30"
+  },
+  {
+    "label": "Order 125 on the upper path",
+    "command": [
+      "Get-Content \"$hh/m50.log\" -Tail 5",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "  links 500 of 2499 seconds 8.58\n  links 1000 of 2499 seconds 17.11\n  links 1500 of 2499 seconds 26.48\n  links 2000 of 2499 seconds 35.48\n375 125 initial residual 3.540405e-43 update 2.815371e-42 launch 6.037172e-83 arrival ['0.2151159806847409655', '2.172923689948438851e-311'] seconds 44.6",
+      "2026-12-31T11:36:57.3900802+05:30"
+    ],
+    "clock": "2026-12-31T11:36:57.3900802+05:30"
+  },
+  {
+    "label": "Order 201 on the upper path",
+    "command": [
+      "Get-Content private/hh/m50.log -Tail 3",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "  links 1500 of 2499 seconds 124.63\n  links 2000 of 2499 seconds 168.5\n630 201 initial residual 3.079384e-83 update 2.266634e-82 launch 6.037172e-83 arrival ['0.2151159806847409655', '1.189419777273344652e-358'] seconds 211.83",
+      "2026-12-31T11:40:10.0391260+05:30"
+    ],
+    "clock": "2026-12-31T11:40:10.0391260+05:30"
+  },
+  {
+    "label": "Final reported upper correction",
+    "command": [
+      "Get-Content private/hh/m50.log -Tail 4",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "  links 1000 of 2499 seconds 109.31\n  links 1500 of 2499 seconds 157.54\n  links 2000 of 2499 seconds 198.43\n656 207 initial residual 6.324469e-164 update 5.445962e-163 launch 6.037172e-83 arrival ['0.2151159806847409655', '4.012511593474803527e-438'] seconds 237.47",
+      "2026-12-31T11:44:00.4441187+05:30"
+    ],
+    "clock": "2026-12-31T11:44:00.4441187+05:30"
+  },
+  {
+    "label": "Transition to 2,492 links on the lower path",
+    "command": [
+      "Get-Date -Format o",
+      "Get-Content private/hh/m50.log -Tail 4"
+    ],
+    "output": [
+      "2026-12-31T11:44:34.8404975+05:30\n  links 2000 of 2492 seconds 7.29\n218 72 initial residual 3.618662e-22 update 1.911057e-21 launch 1.426577e-64 arrival ['-0.1880082124632229325', '-1.183052186166774711e-271'] seconds 9.16\n  links 500 of 2492 seconds 7.68\n  links 1000 of 2492 seconds 15.99"
+    ],
+    "clock": "2026-12-31T11:44:34.8404975+05:30"
+  },
+  {
+    "label": "Order 201 on the lower path",
+    "command": [
+      "Get-Content private/hh/m50.log -Tail 2",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "  links 2000 of 2492 seconds 158.67\n630 201 initial residual 1.623628e-80 update 1.220478e-79 launch 6.115279e-83 arrival ['-0.1880082124632229325', '3.044914629819762309e-356'] seconds 198.64\n2026-12-31T11:48:18.1364284+05:30"
+    ],
+    "clock": "2026-12-31T11:48:18.1364284+05:30"
+  },
+  {
+    "label": "First order 207 report on the lower path",
+    "command": [
+      "Get-Content ../../../private/hh/m50.log -Tail 3",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "  links 1500 of 2492 seconds 138.17\n  links 2000 of 2492 seconds 187.47\n656 207 initial residual 6.201837e-158 update 5.219852e-157 launch 6.115279e-83 arrival ['-0.1880082124632229325', '5.259279195799294478e-433'] seconds 235.81\n2026-12-31T11:52:23.8339600+05:30"
+    ],
+    "clock": "2026-12-31T11:52:23.8339600+05:30"
+  },
+  {
+    "label": "Six-worker command and its completed lower path",
+    "command": [
+      "python -B 30/multiple.py \"$hh/fast.dll\" \"$hh/e50\" --jobs 6 *> \"$hh/m50.log\"",
+      "Get-Content \"$hh/m50.log\" -Tail 15"
+    ],
+    "output": [
+      "  links 500 of 2492 seconds 40.52\n  links 1000 of 2492 seconds 78.78\n  links 1500 of 2492 seconds 118.64\n  links 2000 of 2492 seconds 158.67\n630 201 initial residual 1.623628e-80 update 1.220478e-79 launch 6.115279e-83 arrival ['-0.1880082124632229325', '3.044914629819762309e-356'] seconds 198.64\n  links 500 of 2492 seconds 45.76\n  links 1000 of 2492 seconds 91.02\n  links 1500 of 2492 seconds 138.17\n  links 2000 of 2492 seconds 187.47\n656 207 initial residual 6.201837e-158 update 5.219852e-157 launch 6.115279e-83 arrival ['-0.1880082124632229325', '5.259279195799294478e-433'] seconds 235.81\n  links 500 of 2492 seconds 46.66\n  links 1000 of 2492 seconds 91.14\n  links 1500 of 2492 seconds 138.18\n  links 2000 of 2492 seconds 185.35\n656 207 initial residual 1.591924e-196 update 1.478915e-196 launch 6.115279e-83 arrival ['-0.1880082124632229325', '-1.582656763919169018e-468'] seconds 237.41"
+    ],
+    "clock": null
+  },
+  {
+    "label": "Final correction in the output of a timed read",
+    "command": [
+      "Get-Content private/hh/m50.log -Tail 3",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "  links 1500 of 2492 seconds 138.18\n  links 2000 of 2492 seconds 185.35\n656 207 initial residual 1.591924e-196 update 1.478915e-196 launch 6.115279e-83 arrival ['-0.1880082124632229325', '-1.582656763919169018e-468'] seconds 237.41",
+      "2026-12-31T11:56:16.3281052+05:30"
+    ],
+    "clock": "2026-12-31T11:56:16.3281052+05:30"
+  },
+  {
+    "label": "Both sets of centres awaiting interval checks",
+    "message": "Both candidate paths for \\(E=1/50\\) are ready. They contain 4,993 centre returns between them. I’m checking each one with interval arithmetic. The small numerical residuals alone don’t establish chaos.",
+    "clock": null
+  },
+  {
+    "label": "Interval checks on the two files",
+    "command": [
+      "Get-Content private/hh/firstNeg.log -Tail 1",
+      "Get-Content private/hh/firstPos.log -Tail 1",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "returns 2452 of 2501 elapsed 2311.21\nreturns 1852 of 2494 elapsed 1576.44",
+      "2026-12-31T12:23:08.3268440+05:30"
+    ],
+    "clock": "2026-12-31T12:23:08.3268440+05:30"
+  },
+  {
+    "label": "First half passes",
+    "message": "The first half of the \\(E=1/50\\) certificate passed all 2,501 interval checks, including the anchor loop. The crossing determinant is bounded away from zero by about \\(1.7\\times10^{-53}\\). The second half and the separate variational run are still in progress.",
+    "clock": null
+  },
+  {
+    "label": "Second half approaches completion",
+    "command": [
+      "Get-Content private/hh/firstPos.log -Tail 1",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "returns 2452 of 2494 elapsed 2010.58\n2026-12-31T12:30:20.9159451+05:30"
+    ],
+    "clock": "2026-12-31T12:30:20.9159451+05:30"
+  },
+  {
+    "label": "First geometry merge",
+    "command": [
+      "Get-Content private/hh/merge50.log -Tail 2",
+      "Get-Date -Format o"
+    ],
+    "output": [
+      "geometry replayed from two caches {'min_gap': 4993, 'base': '1001327/1000000', 'entropy_strict_lower': '2654/2001327'}",
+      "2026-12-31T12:30:42.2102419+05:30"
+    ],
+    "clock": "2026-12-31T12:30:42.2102419+05:30"
+  },
+  {
+    "label": "Report on the joined halves",
+    "message": "Both halves at \\(E=1/50\\) passed and joined. The first interval method now supports a proposed entropy bound above \\(2654/2001327\\) per return. Your Monodromy code passed 4,995 box checks, and Separatrix agreed on all 9,994 decisions. I’m repeating the full run and checking it with a different integrator.",
+    "clock": null
+  }
+]
